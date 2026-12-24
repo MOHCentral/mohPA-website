@@ -112,7 +112,7 @@ export const DeploymentGuide: React.FC<DeploymentGuideProps> = ({ portalUrl = 'h
               </span>
             </div>
             <p className="text-sm text-ink-muted max-w-2xl leading-relaxed">
-              Built for an existing Medal of Honor: Pacific Assault v1.2 installation. Follow the maintained portal setup guide before installing; this archive does not include the game or the official v1.2 update.
+              Built for an existing Medal of Honor: Pacific Assault v1.2 installation. Follow the maintained portal setup guide before installing; this archive does not include the game or the official v1.2 update. Because the 2004 game client uses legacy SSL without CA verification, always use a unique password exclusively for mohPA.
             </p>
           </div>
 
