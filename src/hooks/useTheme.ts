@@ -7,18 +7,15 @@ const LEGACY_STORAGE_KEY = 'theme';
 
 function getInitialTheme(): Theme {
   if (typeof window === 'undefined') {
-    return 'light';
+    return 'dark';
   }
   try {
     const stored = window.localStorage.getItem(THEME_STORAGE_KEY) || window.localStorage.getItem(LEGACY_STORAGE_KEY);
     if (stored === 'light' || stored === 'dark') {
       return stored;
     }
-    if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
   } catch (_) {}
-  return 'light';
+  return 'dark';
 }
 
 function applyTheme(theme: Theme) {
@@ -31,9 +28,13 @@ function applyTheme(theme: Theme) {
     root.classList.remove('dark');
     root.style.colorScheme = 'light';
   }
+  const metaScheme = document.querySelector('meta[name="color-scheme"]');
+  if (metaScheme) {
+    metaScheme.setAttribute('content', theme);
+  }
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', theme === 'dark' ? '#121511' : '#f4f0e6');
+    metaTheme.setAttribute('content', theme === 'dark' ? '#071921' : '#f2ede2');
   }
 }
 
@@ -70,34 +71,16 @@ export function useTheme() {
       }
     };
 
-    const mediaQuery = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-    const onMediaChange = (e: MediaQueryListEvent) => {
-      try {
-        const hasManual = window.localStorage.getItem(THEME_STORAGE_KEY) || window.localStorage.getItem(LEGACY_STORAGE_KEY);
-        if (!hasManual) {
-          const autoTheme: Theme = e.matches ? 'dark' : 'light';
-          setThemeState(autoTheme);
-          applyTheme(autoTheme);
-        }
-      } catch (_) {}
-    };
-
     const onSync = (newTheme: Theme) => {
       setThemeState(newTheme);
     };
 
     listeners.add(onSync);
     window.addEventListener('storage', onStorage);
-    if (mediaQuery && mediaQuery.addEventListener) {
-      mediaQuery.addEventListener('change', onMediaChange);
-    }
 
     return () => {
       listeners.delete(onSync);
       window.removeEventListener('storage', onStorage);
-      if (mediaQuery && mediaQuery.removeEventListener) {
-        mediaQuery.removeEventListener('change', onMediaChange);
-      }
     };
   }, [theme]);
 

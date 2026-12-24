@@ -1,113 +1,79 @@
 import React from 'react';
-import { Radio, Network, Cpu } from 'lucide-react';
+import { Cpu, Network, Radio } from 'lucide-react';
 
 export const RevivalStory: React.FC = () => {
   return (
-    <section id="story" className="py-20 lg:py-28 bg-sand-100 border-b border-sand-200">
+    <section id="story" className="py-16 lg:py-24 bg-sand-50 border-b border-sand-300/70">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Heading */}
-        <div className="max-w-3xl mb-16 space-y-4">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink">
-            A community project for Pacific Assault multiplayer.
-          </h2>
-          <p className="text-lg text-ink-muted leading-relaxed">
-            mohPA brings players together around Medal of Honor: Pacific Assault. The community client patch is intended for the game’s v1.2 installation and lets players use a mohPA account and the in-game internet server browser.
-          </p>
-        </div>
-
-        {/* Narrative & Deep Dive Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
-          
-          <div className="lg:col-span-6 bg-sand-50 border border-sand-200 rounded-xl p-8 shadow-tactical space-y-5">
-            <h3 className="text-xl font-bold text-ink">
-              Start with the game you already own
-            </h3>
-            <p className="text-sm text-ink-muted leading-relaxed">
-              You need a stock Medal of Honor: Pacific Assault installation updated to v1.2. The community patch is a separate download, not a copy of the game or the official game update. Check the current setup guide before changing your installation.
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Narrative Column */}
+          <div className="lg:col-span-5 space-y-4">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-ink">
+              Keeping the Pacific Front Online
+            </h2>
+            <div className="brass-rule" aria-hidden="true" />
+            <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+              When the original EA master servers shut down, Medal of Honor: Pacific Assault lost its built-in account login and internet server browser. <strong className="text-ink font-semibold">mohPA</strong> implements a community FESL and Theater replacement so stock v1.2 installations connect natively again.
             </p>
-            <div className="pt-2 border-t border-sand-200 text-xs font-mono text-ink-faint">
-              PREREQUISITE: Stock game v1.2 and a mohPA account.
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 bg-sand-50 border border-sand-200 rounded-xl p-8 shadow-tactical space-y-5">
-            <h3 className="text-xl font-bold text-ink">
-              Keep setup and sign-in separate
-            </h3>
             <p className="text-sm text-ink-muted leading-relaxed">
-              Installing the patch is only part of setup. Follow the maintained guide for the current installation and network configuration steps. After setup, fully quit and restart the game, then sign in with your mohPA account on the Multiplayer screen.
+              You bring your own copy of the game updated to v1.2. mohPA handles authentication, soldier rosters, server listings, and optional stats—nothing official, no EA affiliation, built purely for players who still love the 2004 Pacific campaign.
             </p>
-            <div className="pt-2 border-t border-sand-200 text-xs font-mono text-olive-700 font-medium">
-              NEXT STEP: Open the in-game internet server list.
-            </div>
           </div>
 
-        </div>
-
-        {/* Tactical Pipeline Flow */}
-        <div className="bg-sand-50 border border-sand-300 rounded-xl p-6 sm:p-8 shadow-tactical">
-          <div className="border-b border-sand-200 pb-4 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <div>
-              <h3 className="text-base font-bold text-ink">
-                From your game installation to a community server
-              </h3>
-              <p className="text-xs text-ink-faint font-mono mt-0.5">
-                Game, account, and server each have a role
-              </p>
-            </div>
-            <span className="font-mono text-xs px-2 py-0.5 rounded bg-sand-200 text-ink border border-sand-300 self-start sm:self-auto">
-              PLAYER OVERVIEW
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
-            
-            {/* Stage 1 */}
-            <div className="bg-sand-100 border border-sand-200 rounded-lg p-5 space-y-3">
-              <div className="flex items-center gap-2 text-olive-800 font-mono text-xs font-semibold">
+          {/* Clean 3-Stage Architecture Pipeline */}
+          <div className="lg:col-span-7 divide-y divide-sand-300/70 border-y border-sand-300/70">
+            <div className="py-5 flex items-start gap-4">
+              <div className="w-9 h-9 rounded-md bg-sand-100 border border-sand-300 flex items-center justify-center text-brass-500 dark:text-brass-400 shrink-0 mt-0.5">
                 <Cpu className="w-4 h-4" />
-                Game Installation (v1.2)
               </div>
-              <p className="text-xs text-ink-muted leading-relaxed">
-                Start with your existing game, then follow the current guide to configure it for mohPA multiplayer.
-              </p>
-              <div className="font-mono text-[11px] text-ink-faint bg-sand-50 p-2 rounded border border-sand-200">
-                Game v1.2 is a prerequisite, not the community patch version.
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-baseline gap-2">
+                  <h3 className="font-display text-base font-bold text-ink">
+                    Stock Game Installation (v1.2)
+                  </h3>
+                  <span className="font-mono text-[11px] text-ink-faint">PREREQUISITE</span>
+                </div>
+                <p className="text-sm text-ink-muted leading-relaxed">
+                  Start with your existing retail, GOG, or EA copy updated to v1.2, then apply the community patch per the setup guide.
+                </p>
               </div>
             </div>
 
-            {/* Stage 2 */}
-            <div className="bg-sand-100 border border-sand-200 rounded-lg p-5 space-y-3">
-              <div className="flex items-center gap-2 text-olive-800 font-mono text-xs font-semibold">
+            <div className="py-5 flex items-start gap-4">
+              <div className="w-9 h-9 rounded-md bg-sand-100 border border-sand-300 flex items-center justify-center text-brass-500 dark:text-brass-400 shrink-0 mt-0.5">
                 <Network className="w-4 h-4" />
-                mohPA Account
               </div>
-              <p className="text-xs text-ink-muted leading-relaxed">
-                Create an account on the player portal and use those credentials at the game’s Multiplayer login screen.
-              </p>
-              <div className="font-mono text-[11px] text-ink-faint bg-sand-50 p-2 rounded border border-sand-200">
-                Sign-in happens in-game; it is not automatic.
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-baseline gap-2">
+                  <h3 className="font-display text-base font-bold text-ink">
+                    mohPA Account &amp; FESL Authentication
+                  </h3>
+                  <span className="font-mono text-[11px] text-brass-500 dark:text-brass-400">PORT 18020</span>
+                </div>
+                <p className="text-sm text-ink-muted leading-relaxed">
+                  Create your account and soldier personas on the portal, then sign in directly from the game’s Multiplayer menu.
+                </p>
               </div>
             </div>
 
-            {/* Stage 3 */}
-            <div className="bg-sand-100 border border-sand-200 rounded-lg p-5 space-y-3">
-              <div className="flex items-center gap-2 text-olive-800 font-mono text-xs font-semibold">
+            <div className="py-5 flex items-start gap-4">
+              <div className="w-9 h-9 rounded-md bg-sand-100 border border-sand-300 flex items-center justify-center text-brass-500 dark:text-brass-400 shrink-0 mt-0.5">
                 <Radio className="w-4 h-4" />
-                Community Servers
               </div>
-              <p className="text-xs text-ink-muted leading-relaxed">
-                Open the internet server browser to find a game. The servers available to join depend on what community hosts are running.
-              </p>
-              <div className="font-mono text-[11px] text-ink-faint bg-sand-50 p-2 rounded border border-sand-200">
-                Server availability and player activity can change.
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-baseline gap-2">
+                  <h3 className="font-display text-base font-bold text-ink">
+                    Theater Server Browser &amp; Community Hosts
+                  </h3>
+                  <span className="font-mono text-[11px] text-brass-500 dark:text-brass-400">PORT 18275</span>
+                </div>
+                <p className="text-sm text-ink-muted leading-relaxed">
+                  Discover active rooms inside the game or copy direct-connect addresses from the live web roster.
+                </p>
               </div>
             </div>
-
           </div>
         </div>
-
       </div>
     </section>
   );

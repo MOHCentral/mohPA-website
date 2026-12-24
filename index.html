@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -9,24 +9,27 @@
       name="description"
       content="Play Medal of Honor: Pacific Assault multiplayer again with mohPA. Get the community patch for game v1.2, follow the setup guide, and find live servers."
     />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f4f0e6" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#071921" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/chakra-petch-700.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/public-sans-400.woff2" />
     <script>
       (function () {
         try {
           var stored = localStorage.getItem('mohpa-theme') || localStorage.getItem('theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var isDark = stored ? stored === 'dark' : prefersDark;
+          var isDark = stored ? stored === 'dark' : true;
+          var metaScheme = document.querySelector('meta[name="color-scheme"]');
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
           if (isDark) {
             document.documentElement.classList.add('dark');
             document.documentElement.style.colorScheme = 'dark';
-            var metaTheme = document.querySelector('meta[name="theme-color"]');
-            if (metaTheme) metaTheme.setAttribute('content', '#121511');
+            if (metaScheme) metaScheme.setAttribute('content', 'dark');
+            if (metaTheme) metaTheme.setAttribute('content', '#071921');
           } else {
             document.documentElement.classList.remove('dark');
             document.documentElement.style.colorScheme = 'light';
-            var metaTheme = document.querySelector('meta[name="theme-color"]');
-            if (metaTheme) metaTheme.setAttribute('content', '#f4f0e6');
+            if (metaScheme) metaScheme.setAttribute('content', 'light');
+            if (metaTheme) metaTheme.setAttribute('content', '#f2ede2');
           }
         } catch (e) {}
       })();
@@ -60,7 +63,7 @@
       }
     </script>
   </head>
-  <body class="bg-sand-100 text-ink antialiased selection:bg-olive-100 selection:text-ink">
+  <body class="bg-sand-100 text-ink antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

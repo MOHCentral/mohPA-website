@@ -1,105 +1,133 @@
+@import './fonts.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Sand / Base Canvas (Light Paper) */
-  --color-sand-50: 251 250 246;   /* #fbfaf6 */
-  --color-sand-100: 244 240 230;  /* #f4f0e6 */
-  --color-sand-200: 232 225 208;  /* #e8e1d0 */
-  --color-sand-300: 212 204 184;  /* #d4ccb8 */
-  --color-sand-400: 184 175 150;  /* #b8af96 */
+  /* Light Mode: Sunlit Pacific Nautical Chart Parchment */
+  --color-sand-50: 250 247 240;   /* #faf7f0 elevated panel */
+  --color-sand-100: 242 237 226;  /* #f2ede2 page canvas */
+  --color-sand-200: 227 218 199;  /* #e3dac7 subtle surface / divider */
+  --color-sand-300: 207 195 170;  /* #cfc3aa crisp hairline border */
+  --color-sand-400: 179 164 135;  /* #b3a487 strong border */
 
-  /* Paper */
-  --color-paper-50: 251 250 246;
-  --color-paper-100: 244 240 230;
-  --color-paper-200: 232 225 208;
-  --color-paper-300: 212 204 184;
-  --color-paper-400: 184 175 150;
-  --color-paper-500: 154 145 120;
+  --color-paper-50: 250 247 240;
+  --color-paper-100: 242 237 226;
+  --color-paper-200: 227 218 199;
+  --color-paper-300: 207 195 170;
+  --color-paper-400: 179 164 135;
+  --color-paper-500: 145 131 104;
 
-  /* Olive (Light) */
-  --color-olive-50: 238 241 230;  /* #eef1e6 */
-  --color-olive-100: 220 227 204; /* #dce3cc */
-  --color-olive-200: 194 205 176; /* #c2cdb0 */
-  --color-olive-300: 154 171 120; /* #9aab78 */
-  --color-olive-400: 122 139 84;  /* #7a8b54 */
-  --color-olive-500: 90 104 64;   /* #5a6840 */
-  --color-olive-600: 74 86 52;    /* #4a5634 */
-  --color-olive-700: 58 68 40;    /* #3a4428 */
-  --color-olive-800: 44 52 30;    /* #2c341e */
-  --color-olive-900: 30 36 22;    /* #1e2416 */
-  --color-olive-950: 20 24 15;    /* #14180f */
+  /* Maritime & Brass Accents (Light) */
+  --color-brass-50: 250 243 226;  /* #faf3e2 */
+  --color-brass-100: 242 228 193; /* #f2e4c1 */
+  --color-brass-200: 224 198 140; /* #e0c68c */
+  --color-brass-300: 196 154 74;  /* #c49a4a */
+  --color-brass-400: 166 118 38;  /* #a67626 */
+  --color-brass-500: 140 93 20;   /* #8c5d14 primary light brass text/accent */
+  --color-brass-600: 112 73 14;   /* #70490e */
+
+  /* Signal Jade (Online / Live) */
+  --color-signal-50: 230 246 239;
+  --color-signal-400: 32 152 100;
+  --color-signal-500: 22 121 79;  /* #16794f */
+
+  /* Remapped Olive -> Pacific Maritime Teal/Brass for seamless legacy compatibility */
+  --color-olive-50: 232 241 244;  /* #e8f1f4 active nav tint */
+  --color-olive-100: 210 227 233; /* #d2e3e9 badge bg */
+  --color-olive-200: 176 204 214; /* #b0ccd6 badge border */
+  --color-olive-300: 112 157 173;
+  --color-olive-400: 66 119 138;
+  --color-olive-500: 35 90 110;   /* #235a6e focus & link */
+  --color-olive-600: 24 72 90;    /* #18485a primary maritime button */
+  --color-olive-700: 17 55 70;    /* #113746 */
+  --color-olive-800: 12 43 56;    /* #0c2b38 */
+  --color-olive-900: 9 31 41;     /* #091f29 */
+  --color-olive-950: 7 25 33;     /* #071921 */
 
   /* Ink (Light) */
-  --color-ink: 31 33 28;          /* #1f211c */
-  --color-ink-muted: 92 90 82;    /* #5c5a52 */
-  --color-ink-faint: 138 134 122; /* #8a867a */
-  --color-ink-light: 163 159 147; /* #a39f93 */
+  --color-ink: 12 34 44;          /* #0c222c deep maritime ink */
+  --color-ink-muted: 59 85 97;    /* #3b5561 */
+  --color-ink-faint: 88 113 125;  /* #58717d */
+  --color-ink-light: 125 147 156; /* #7d939c */
 
-  /* Stamp (Light) */
-  --color-stamp-50: 246 238 232;  /* #f6eee8 */
-  --color-stamp-100: 234 217 206; /* #ead9ce */
-  --color-stamp-500: 139 74 50;   /* #8b4a32 */
-  --color-stamp-600: 110 58 39;   /* #6e3a27 */
-  --color-stamp-700: 84 44 30;    /* #542c1e */
-  --color-stamp-800: 58 18 12;    /* #3a120c */
-  --color-stamp-accent: 155 45 31;/* #9b2d1f */
+  /* Pacific Ribbon Crimson (Primary Action) */
+  --color-stamp-50: 251 236 237;  /* #fbeced */
+  --color-stamp-100: 243 211 214; /* #f3d3d6 */
+  --color-stamp-500: 163 36 48;   /* #a32430 */
+  --color-stamp-600: 184 44 57;   /* #b82c39 */
+  --color-stamp-700: 133 28 38;   /* #851c26 */
+  --color-stamp-800: 94 19 26;    /* #5e131a */
+  --color-stamp-accent: 181 46 58;/* #b52e3a */
 
-  --shadow-tactical: 0 1px 2px rgba(31, 33, 28, 0.08), 0 6px 18px rgba(31, 33, 28, 0.06);
-  --shadow-tactical-lg: 0 4px 6px rgba(31, 33, 28, 0.08), 0 16px 36px rgba(31, 33, 28, 0.12);
-  --hero-grid-dot: #d4ccb8;
+  --shadow-tactical: 0 2px 6px rgba(7, 25, 33, 0.06), 0 10px 24px rgba(7, 25, 33, 0.05);
+  --shadow-tactical-lg: 0 6px 14px rgba(7, 25, 33, 0.08), 0 20px 44px rgba(7, 25, 33, 0.10);
+  --shadow-action: 0 2px 8px rgba(163, 36, 48, 0.25);
 
   color-scheme: light;
 }
 
 .dark {
-  /* Sand / Base Canvas (Dark Military Bunker / Blackout) */
-  --color-sand-50: 24 28 22;      /* #181c16 elevated card/panel */
-  --color-sand-100: 18 21 17;     /* #121511 page background */
-  --color-sand-200: 42 49 37;     /* #2a3125 border / dividers */
-  --color-sand-300: 56 65 49;     /* #384131 border hover / secondary */
-  --color-sand-400: 80 93 70;     /* #505d46 muted accents */
+  /* Dark Mode (Default): Pacific Campaign Atlas — Ocean-Trench Slate & Campaign Brass */
+  --color-sand-50: 13 35 46;      /* #0d232e maritime chart-room panel */
+  --color-sand-100: 7 25 33;      /* #071921 deep ocean-trench ground */
+  --color-sand-200: 21 51 65;     /* #153341 stepped elevated surface / subtle border */
+  --color-sand-300: 31 69 86;     /* #1f4556 hairline border */
+  --color-sand-400: 47 95 115;    /* #2f5f73 strong interactive border */
 
-  /* Paper */
-  --color-paper-50: 24 28 22;
-  --color-paper-100: 18 21 17;
-  --color-paper-200: 42 49 37;
-  --color-paper-300: 56 65 49;
-  --color-paper-400: 80 93 70;
-  --color-paper-500: 110 126 98;
+  --color-paper-50: 13 35 46;
+  --color-paper-100: 7 25 33;
+  --color-paper-200: 21 51 65;
+  --color-paper-300: 31 69 86;
+  --color-paper-400: 47 95 115;
+  --color-paper-500: 72 124 146;
 
-  /* Olive (Dark) */
-  --color-olive-50: 28 36 24;     /* #1c2418 active item / subtle row highlight */
-  --color-olive-100: 36 48 31;    /* #24301f badge background */
-  --color-olive-200: 56 75 49;    /* #384b31 badge border */
-  --color-olive-300: 95 124 81;   /* #5f7c51 */
-  --color-olive-400: 122 153 103; /* #7a9967 */
-  --color-olive-500: 142 173 120; /* #8ead78 */
-  --color-olive-600: 84 109 62;   /* #546d3e button background */
-  --color-olive-700: 97 125 71;   /* #617d47 button hover */
-  --color-olive-800: 202 221 183; /* #cadcb7 luminous sage text on badges */
-  --color-olive-900: 226 238 215; /* #e2eed7 text hover */
-  --color-olive-950: 236 244 228;
+  /* Campaign Brass Gold (Dark) */
+  --color-brass-50: 36 33 22;     /* #242116 subtle brass tint */
+  --color-brass-100: 54 46 27;    /* #362e1b brass badge bg */
+  --color-brass-200: 92 75 39;    /* #5c4b27 brass border */
+  --color-brass-300: 247 219 162; /* #f7dba2 luminous pale brass */
+  --color-brass-400: 240 196 114; /* #f0c472 signature Pacific brass */
+  --color-brass-500: 216 162 74;  /* #d8a24a interactive brass */
+  --color-brass-600: 181 127 44;  /* #b57f2c deep brass */
 
-  /* Ink (Dark) - warm off-white typewriter/stencil lettering */
-  --color-ink: 236 232 222;       /* #ece8de primary text */
-  --color-ink-muted: 165 160 148; /* #a5a094 secondary text */
-  --color-ink-faint: 116 112 102; /* #747066 tertiary / placeholder */
-  --color-ink-light: 85 82 74;    /* #55524a */
+  /* Signal Jade (Online / Live) */
+  --color-signal-50: 13 46 39;
+  --color-signal-400: 74 210 149; /* #4ad295 */
+  --color-signal-500: 47 179 121; /* #2fb379 */
 
-  /* Stamp (Dark) */
-  --color-stamp-50: 42 23 20;     /* #2a1714 */
-  --color-stamp-100: 66 32 27;    /* #42201b */
-  --color-stamp-500: 179 72 50;   /* #b34832 high-visibility rust */
-  --color-stamp-600: 203 87 61;   /* #cb573d */
-  --color-stamp-700: 145 51 30;   /* #91331e */
-  --color-stamp-800: 105 34 18;
-  --color-stamp-accent: 219 78 61;
+  /* Remapped Olive -> Pacific Maritime Brass & Deep Teal */
+  --color-olive-50: 20 48 61;     /* #14303d active nav / row highlight */
+  --color-olive-100: 27 60 76;    /* #1b3c4c badge bg */
+  --color-olive-200: 44 88 108;   /* #2c586c badge border */
+  --color-olive-300: 247 219 162; /* #f7dba2 brass highlight */
+  --color-olive-400: 240 196 114; /* #f0c472 brass */
+  --color-olive-500: 240 196 114; /* #f0c472 focus ring & indicator */
+  --color-olive-600: 216 162 74;  /* #d8a24a brass action */
+  --color-olive-700: 240 196 114; /* #f0c472 brass link / icon */
+  --color-olive-800: 247 219 162; /* #f7dba2 high-contrast text on dark badges */
+  --color-olive-900: 251 246 234; /* #fbf6ea hover ivory */
+  --color-olive-950: 255 251 242;
 
-  --shadow-tactical: 0 1px 3px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.4);
-  --shadow-tactical-lg: 0 4px 6px rgba(0, 0, 0, 0.4), 0 16px 36px rgba(0, 0, 0, 0.6);
-  --hero-grid-dot: rgba(120, 140, 100, 0.2);
+  /* Ink (Dark) - Warm Ivory & Sea-Mist */
+  --color-ink: 251 246 234;       /* #fbf6ea primary warm ivory */
+  --color-ink-muted: 158 192 199; /* #9ec0c7 secondary sea-mist */
+  --color-ink-faint: 110 147 156; /* #6e939c tertiary coordinates */
+  --color-ink-light: 78 112 122;  /* #4e707a */
+
+  /* Pacific Ribbon Crimson (Dark) */
+  --color-stamp-50: 48 18 23;     /* #301217 */
+  --color-stamp-100: 74 25 32;    /* #4a1920 */
+  --color-stamp-500: 181 46 58;   /* #b52e3a primary crimson CTA */
+  --color-stamp-600: 204 56 69;   /* #cc3845 hover crimson */
+  --color-stamp-700: 143 34 44;   /* #8f222c deep crimson border */
+  --color-stamp-800: 105 23 31;
+  --color-stamp-accent: 214 66 79;
+
+  --shadow-tactical: 0 2px 8px rgba(2, 10, 14, 0.45), 0 12px 28px rgba(2, 10, 14, 0.35);
+  --shadow-tactical-lg: 0 8px 20px rgba(2, 10, 14, 0.55), 0 24px 48px rgba(2, 10, 14, 0.45);
+  --shadow-action: 0 4px 16px rgba(181, 46, 58, 0.35);
 
   color-scheme: dark;
 }
@@ -107,22 +135,33 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: rgb(var(--color-sand-100));
   }
 
   body {
     background-color: rgb(var(--color-sand-100));
     color: rgb(var(--color-ink));
-    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
     min-height: 100vh;
     text-rendering: optimizeLegibility;
+    caret-color: rgb(var(--color-brass-400));
+  }
+
+  h1, h2, h3 {
+    font-family: 'Chakra Petch', 'Public Sans', system-ui, sans-serif;
+    text-wrap: balance;
   }
 
   ::selection {
-    background-color: rgb(var(--color-olive-100));
+    background-color: rgb(var(--color-brass-400) / 0.28);
     color: rgb(var(--color-ink));
   }
 
-  /* Browser surface styling */
+  a {
+    text-underline-offset: 3px;
+  }
+
+  /* Custom Pacific Maritime Scrollbars */
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
@@ -139,19 +178,57 @@
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgb(var(--color-sand-400));
+    background: rgb(var(--color-brass-500));
   }
 
   :focus-visible {
-    outline: 2px solid rgb(var(--color-olive-500));
+    outline: 2px solid rgb(var(--color-brass-400));
     outline-offset: 2px;
   }
 }
 
-@layer utilities {
-  .tactical-border {
-    border: 1px solid rgb(var(--color-sand-200));
+/* Native accessible accordion transitions (Modern Web Guidance) */
+details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details::details-content {
+    transition: block-size 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+      content-visibility 0.26s allow-discrete;
   }
+
+  .pacific-hero-enter {
+    animation: pacificRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes pacificRise {
+  from {
+    opacity: 0.01;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtle nautical chart coordinate rule utilities */
+.brass-rule {
+  height: 2px;
+  width: 3rem;
+  background-color: rgb(var(--color-brass-400));
+}
+
+.tabular-data {
+  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {

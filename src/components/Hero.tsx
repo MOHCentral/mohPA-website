@@ -1,160 +1,120 @@
 import React from 'react';
-import { Download, ArrowRight, BookOpen, Gamepad2, Users } from 'lucide-react';
+import { Download, ArrowRight, BookOpen } from 'lucide-react';
 
 interface HeroProps {
   portalUrl?: string;
 }
 
 export const Hero: React.FC<HeroProps> = ({ portalUrl = 'https://portal.mohpa.net' }) => {
-  const features = [
-    {
-      title: 'In-Game Login',
-      category: 'Account',
-      description: 'Use your mohPA account on the game’s Multiplayer login screen.',
-    },
-    {
-      title: 'Internet Server Browser',
-      category: 'Discover',
-      description: 'Find community servers from inside Medal of Honor: Pacific Assault.',
-    },
-    {
-      title: 'Community Multiplayer',
-      category: 'Play',
-      description: 'Join other players on community-run game servers.',
-    },
-    {
-      title: 'Player Portal',
-      category: 'Community',
-      description: 'Create your account and find player resources on the mohPA portal.',
-    },
-    {
-      title: 'Client Setup Guide',
-      category: 'Prepare',
-      description: 'Check prerequisites and current setup instructions before installing.',
-    },
-    {
-      title: 'Server Hosting Guide',
-      category: 'Hosting',
-      description: 'Read the portal’s dedicated server guide if you want to host a game.',
-    },
-  ];
-
   return (
-    <section className="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-sand-200">
-      {/* Subtle paper grain / canvas atmosphere */}
-      <div 
-        className="absolute inset-0 pointer-events-none opacity-40 mix-blend-multiply dark:mix-blend-screen dark:opacity-30"
-        style={{
-          backgroundImage: 'radial-gradient(var(--hero-grid-dot, #d4ccb8) 1px, transparent 1px)',
-          backgroundSize: '24px 24px'
-        }}
-      />
+    <section
+      aria-label="Medal of Honor: Pacific Assault Multiplayer Revival"
+      className="relative overflow-hidden bg-[#071921] text-[#fbf6ea] border-b border-sand-300/70"
+    >
+      {/* Bespoke Guadalcanal Dusk Pacific Theater Plate */}
+      <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+        <img
+          src="/assets/pacific-hero.jpg"
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+          className="w-full h-full object-cover object-right lg:object-[72%_center] opacity-90"
+        />
+        {/* Seamless dark ocean-trench atmospheric scrim for high-contrast left copy and bottom merge */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, #071921 0%, rgba(7,25,33,0.96) 34%, rgba(7,25,33,0.68) 54%, rgba(7,25,33,0.12) 78%, rgba(7,25,33,0.28) 100%)',
+          }}
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-28"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(7,25,33,0) 0%, rgba(7,25,33,0.85) 75%, #071921 100%)',
+          }}
+        />
+      </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          {/* Main Editorial Pitch */}
-          <div className="lg:col-span-7 space-y-7">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink leading-[1.1]">
-              Play Medal of Honor: Pacific Assault multiplayer again
-            </h1>
+      {/* Subtle Nautical Coordinate Margin Scale (Desktop) */}
+      <div
+        aria-hidden="true"
+        className="hidden xl:flex flex-col items-center justify-between absolute right-6 top-10 bottom-10 pointer-events-none select-none text-[#9ec0c7]/45 font-mono text-[10px] tracking-widest"
+      >
+        <div className="w-2.5 h-px bg-[#f0c472]/40" />
+        <div className="w-px flex-1 bg-gradient-to-b from-[#f0c472]/35 via-[#9ec0c7]/20 to-[#f0c472]/35 my-2 relative flex items-center justify-center">
+          <span className="[writing-mode:vertical-rl] rotate-180 whitespace-nowrap bg-[#071921]/75 px-1 py-2 text-[#f0c472]/65">
+            9° 39&apos; S, 160° 09&apos; E
+          </span>
+        </div>
+        <div className="w-2.5 h-px bg-[#f0c472]/40" />
+      </div>
 
-            <p className="text-lg sm:text-xl text-ink-muted leading-relaxed max-w-2xl">
-              <strong className="text-ink font-semibold">mohPA</strong> is a community multiplayer project for
-              Medal of Honor: Pacific Assault. Start with a stock game installation updated to v1.2,
-              create a mohPA account, and follow the setup guide to use the community client patch.
-            </p>
+      {/* Foreground Content */}
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+        <div className="max-w-2xl space-y-6 pacific-hero-enter">
+          <h1 className="font-display font-bold uppercase tracking-tight text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.04] text-[#fbf6ea]">
+            Pacific multiplayer is live again
+          </h1>
 
-            {/* Direct Action Row */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-              <a
-                href="/downloads/mohPA-Client-Patch.zip"
-                download="mohPA-Client-Patch.zip"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-stamp-500 hover:bg-stamp-600 active:bg-stamp-700 text-white font-semibold text-base transition-all shadow-stamp-action border border-stamp-700 focus-visible:ring-2 focus-visible:ring-stamp-500"
-              >
-                <Download className="w-5 h-5 text-white/90" />
-                <span>Download Client Patch</span>
-                <span className="text-xs bg-stamp-700/70 text-white/90 px-2 py-0.5 rounded font-mono font-normal">
-                  Community ZIP
-                </span>
-              </a>
+          <p className="text-base sm:text-lg text-[#b7d2d7] leading-relaxed max-w-xl">
+            <strong className="text-[#fbf6ea] font-semibold">mohPA</strong> restores native in-game
+            login, Theater server browsing, and community multiplayer for{' '}
+            <em>Medal of Honor: Pacific Assault</em> (2004). Start with a stock v1.2 installation,
+            apply the community patch, and sign in with your mohPA account.
+          </p>
 
-              <a
-                href={portalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-sand-50 hover:bg-sand-200 border border-sand-300 text-ink font-semibold text-base transition-all shadow-tactical hover:border-sand-400"
-              >
-                <span>Enlist on Player Portal</span>
-                <ArrowRight className="w-4 h-4 text-olive-700" />
-              </a>
-            </div>
+          {/* Direct Primary & Secondary Actions */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+            <a
+              href="/downloads/mohPA-Client-Patch.zip"
+              download="mohPA-Client-Patch.zip"
+              className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md bg-[#b52e3a] hover:bg-[#cc3845] active:bg-[#8f222c] text-[#fbf6ea] font-semibold text-sm sm:text-base transition-colors border border-[#d64e5a]/40 shadow-[0_6px_20px_rgba(181,46,58,0.35)]"
+            >
+              <Download className="w-4 h-4 shrink-0" />
+              <span>Download Client Patch</span>
+              <span className="text-[11px] font-mono bg-[#7f1d26] text-[#fbf6ea]/90 px-2 py-0.5 rounded">
+                ZIP
+              </span>
+            </a>
 
-            {/* Setup essentials */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs font-medium text-ink-muted">
-              <div className="flex items-center gap-2">
-                <Gamepad2 className="w-4 h-4 text-olive-600 shrink-0" />
-                <span>Requires game v1.2</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Users className="w-4 h-4 text-olive-600 shrink-0" />
-                <span>mohPA account required</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-olive-600 shrink-0" />
-                <a href={`${portalUrl}/setup`} className="underline underline-offset-2 hover:text-ink">Read the setup guide</a>
-              </div>
-            </div>
+            <a
+              href={portalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-[#0d232e]/90 hover:bg-[#153341] border border-[#f0c472]/65 hover:border-[#f0c472] text-[#f7dba2] font-semibold text-sm sm:text-base transition-colors"
+            >
+              <span>Enlist on Player Portal</span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
+            </a>
           </div>
 
-          {/* Right Side: Multiplayer features and resources */}
-          <div className="lg:col-span-5">
-            <div className="bg-sand-50 border border-sand-300 rounded-xl p-6 shadow-tactical space-y-4">
-              
-              {/* Card Header */}
-              <div className="flex items-center justify-between border-b border-sand-200 pb-3.5">
-                <div className="flex items-center gap-2.5">
-                  <Gamepad2 className="w-4 h-4 text-olive-700" />
-                  <span className="font-mono text-xs font-semibold text-ink uppercase tracking-wider">
-                    Multiplayer Features
-                  </span>
-                </div>
-                <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-olive-100 text-olive-800 border border-olive-200 font-medium">
-                  COMMUNITY PROJECT
-                </span>
-              </div>
-
-              {/* Feature List */}
-              <div className="divide-y divide-sand-200/80">
-                {features.map((feat, idx) => (
-                  <div key={idx} className="py-2.5 first:pt-1 last:pb-1 flex items-start justify-between gap-3">
-                    <div className="space-y-0.5">
-                      <div className="text-xs font-bold text-ink flex items-center gap-1.5">
-                        <ArrowRight className="w-3.5 h-3.5 text-olive-700 shrink-0 stroke-[2.5]" />
-                        <span>{feat.title}</span>
-                      </div>
-                      <p className="text-[11px] text-ink-muted pl-5 leading-relaxed">
-                        {feat.description}
-                      </p>
-                    </div>
-                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-olive-50 text-olive-800 border border-olive-200 shrink-0 font-medium self-start mt-0.5">
-                      {feat.category}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Setup reminder */}
-              <div className="p-3 bg-olive-50 border border-olive-200 rounded-lg text-xs leading-relaxed text-olive-900">
-                <p className="font-semibold text-olive-950 mb-0.5">
-                  Read the guide before installing
-                </p>
-                Download the full community patch archive, not an individual file. Check the current setup guide for installation and network configuration, then sign in with your mohPA account in-game.
-              </div>
-
-            </div>
+          {/* Protocol & Prerequisite Telemetry Strip */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 text-xs font-mono text-[#9ec0c7] border-t border-[#1f4556]/75 max-w-xl">
+            <span className="inline-flex items-center gap-2">
+              <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#4ad295]" />
+              <span>
+                FESL <strong className="text-[#f0c472] font-semibold">18020</strong>
+              </span>
+            </span>
+            <span aria-hidden="true" className="text-[#2f5f73] hidden sm:inline">·</span>
+            <span>
+              THEATER <strong className="text-[#f0c472] font-semibold">18275</strong>
+            </span>
+            <span aria-hidden="true" className="text-[#2f5f73] hidden sm:inline">·</span>
+            <span>STOCK v1.2 REQUIRED</span>
+            <span aria-hidden="true" className="text-[#2f5f73] hidden sm:inline">·</span>
+            <a
+              href={`${portalUrl}/setup`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[#f7dba2] hover:text-[#fbf6ea] underline"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>Setup Guide</span>
+            </a>
           </div>
-
         </div>
       </div>
     </section>

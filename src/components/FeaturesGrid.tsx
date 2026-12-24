@@ -1,98 +1,95 @@
 import React from 'react';
-import { Gamepad2, Users, FolderArchive, Radio } from 'lucide-react';
+import { Gamepad2, Users, FolderArchive, Radio, Trophy, ShieldCheck } from 'lucide-react';
 
 export const FeaturesGrid: React.FC = () => {
+  const capabilities = [
+    {
+      icon: Gamepad2,
+      title: 'In-Game Internet Server Browser',
+      tag: 'Theater 18275',
+      description:
+        'Browse, filter, and join active mohPA rooms directly inside Medal of Honor: Pacific Assault’s native Multiplayer menu.',
+    },
+    {
+      icon: Users,
+      title: 'Persistent Soldier Personas',
+      tag: 'FESL 18020',
+      description:
+        'Register a mohPA account on the player portal and enlist up to four soldier personas to use at the in-game login screen.',
+    },
+    {
+      icon: FolderArchive,
+      title: 'Stock v1.2 Community Patch',
+      tag: 'Reversible ZIP',
+      description:
+        'Works alongside your existing stock v1.2 installation without virtual LAN drivers or third-party VPN tunnels.',
+    },
+    {
+      icon: Radio,
+      title: 'Community Dedicated Server Hosting',
+      tag: 'Linux & Windows',
+      description:
+        'Run your own community room on the revival network with server-key registration and step-by-step hosting docs on the portal.',
+    },
+    {
+      icon: Trophy,
+      title: 'Leaderboards & Match History',
+      tag: 'Player Portal',
+      description:
+        'Track scores, kills, victories, combat playtime, and live server occupancy directly on portal.mohpa.net.',
+    },
+    {
+      icon: ShieldCheck,
+      title: 'Open Community Preservation',
+      tag: 'Open Source',
+      description:
+        'Master server, player portal, and website source code are published openly on GitHub for long-term MOHPA preservation.',
+    },
+  ];
+
   return (
-    <section id="features" className="py-20 lg:py-28 bg-sand-50 border-b border-sand-200">
+    <section id="features" className="py-16 lg:py-24 bg-sand-100 border-b border-sand-300/70">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Section Heading */}
-        <div className="max-w-3xl mb-16 space-y-4">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink">
-            Multiplayer features and player resources.
+        <div className="max-w-2xl mb-12 space-y-3">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-ink">
+            Restored Pacific Assault Multiplayer
           </h2>
-          <p className="text-lg text-ink-muted leading-relaxed">
-            Use the game’s Multiplayer screen to sign in and find community servers. The client patch and player portal support setup, accounts, and getting into a game.
+          <div className="brass-rule" aria-hidden="true" />
+          <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+            Every core multiplayer pillar of the 2004 PC release, wired cleanly to the community master server and web portal.
           </p>
         </div>
 
-        {/* Asymmetrical Grid Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-          
-          {/* Feature 1: Wide Card */}
-          <div className="md:col-span-7 bg-sand-100 border border-sand-200 rounded-xl p-8 shadow-tactical flex flex-col justify-between">
-            <div className="space-y-3">
-              <div className="w-9 h-9 rounded-lg bg-olive-100 border border-olive-200 flex items-center justify-center text-olive-800">
-                <Gamepad2 className="w-5 h-5" />
+        {/* Clean 2-Column Editorial Index Grid (inspired by moh-db.com's category index) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-0 border-t border-sand-300/70">
+          {capabilities.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="py-6 border-b border-sand-300/70 flex items-start gap-4"
+              >
+                <div className="w-9 h-9 rounded-md bg-sand-50 border border-sand-300 flex items-center justify-center text-brass-500 dark:text-brass-400 shrink-0 mt-0.5">
+                  <Icon className="w-4 h-4" />
+                </div>
+                <div className="flex-1 min-w-0 space-y-1.5">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="font-display text-lg font-bold text-ink">
+                      {item.title}
+                    </h3>
+                    <span className="font-mono text-[11px] text-brass-500 dark:text-brass-400 shrink-0">
+                      {item.tag}
+                    </span>
+                  </div>
+                  <p className="text-sm text-ink-muted leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
               </div>
-              <h3 className="text-xl font-bold text-ink">
-                In-Game Server Browser
-              </h3>
-              <p className="text-sm text-ink-muted leading-relaxed max-w-xl">
-                After completing setup and signing in, open the internet server list in Medal of Honor: Pacific Assault to browse mohPA servers. Which servers and players you find depends on current community activity.
-              </p>
-            </div>
-            <div className="pt-6 mt-6 border-t border-sand-200 font-mono text-xs text-ink-faint">
-              Find games from the Multiplayer menu.
-            </div>
-          </div>
-
-          {/* Feature 2: Tall/Medium Card */}
-          <div className="md:col-span-5 bg-sand-100 border border-sand-200 rounded-xl p-8 shadow-tactical flex flex-col justify-between">
-            <div className="space-y-3">
-              <div className="w-9 h-9 rounded-lg bg-olive-100 border border-olive-200 flex items-center justify-center text-olive-800">
-                <Users className="w-5 h-5" />
-              </div>
-              <h3 className="text-xl font-bold text-ink">
-                Player Accounts
-              </h3>
-              <p className="text-sm text-ink-muted leading-relaxed">
-                Register a mohPA account on the player portal before you play. Use your account credentials at the game’s Multiplayer login screen; installing the patch does not sign you in automatically.
-              </p>
-            </div>
-            <div className="pt-6 mt-6 border-t border-sand-200 font-mono text-xs text-ink-faint">
-              A mohPA account is a setup prerequisite.
-            </div>
-          </div>
-
-          {/* Feature 3: Medium Card */}
-          <div className="md:col-span-5 bg-sand-100 border border-sand-200 rounded-xl p-8 shadow-tactical flex flex-col justify-between">
-            <div className="space-y-3">
-              <div className="w-9 h-9 rounded-lg bg-olive-100 border border-olive-200 flex items-center justify-center text-olive-800">
-                <FolderArchive className="w-5 h-5" />
-              </div>
-              <h3 className="text-xl font-bold text-ink">
-                Community Client Patch
-              </h3>
-              <p className="text-sm text-ink-muted leading-relaxed">
-                Download the complete archive and read the current setup guide before installing. The patch works with your existing stock v1.2 game installation; it does not supply the game or replace the official v1.2 update.
-              </p>
-            </div>
-            <div className="pt-6 mt-6 border-t border-sand-200 font-mono text-xs text-olive-700 font-medium">
-              Keep a backup of your original installation.
-            </div>
-          </div>
-
-          {/* Feature 4: Wide Card */}
-          <div className="md:col-span-7 bg-sand-100 border border-sand-200 rounded-xl p-8 shadow-tactical flex flex-col justify-between">
-            <div className="space-y-3">
-              <div className="w-9 h-9 rounded-lg bg-olive-100 border border-olive-200 flex items-center justify-center text-olive-800">
-                <Radio className="w-5 h-5" />
-              </div>
-              <h3 className="text-xl font-bold text-ink">
-                Community Server Hosting
-              </h3>
-              <p className="text-sm text-ink-muted leading-relaxed max-w-xl">
-                Community hosts provide the game servers players join. If you want to run a server, start with the dedicated server guide on the portal and check its current requirements before choosing a host or configuring your machine.
-              </p>
-            </div>
-            <div className="pt-6 mt-6 border-t border-sand-200 font-mono text-xs text-ink-faint">
-              Hosting documentation is available on the player portal.
-            </div>
-          </div>
-
+            );
+          })}
         </div>
-
       </div>
     </section>
   );
